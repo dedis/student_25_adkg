@@ -1,15 +1,15 @@
-package reedsolomon
+package infectious
 
 import (
+	"student_25_adkg/reedsolomon"
 	"testing"
 
-	"github.com/HACKERALERT/infectious"
 	"github.com/stretchr/testify/require"
 	"go.dedis.ch/kyber/v4"
 	"go.dedis.ch/kyber/v4/group/edwards25519"
 )
 
-func checkEncoding(t *testing.T, expected []byte, encoded []*Encoding, decoder RSDecoder) {
+func checkEncoding(t *testing.T, expected []byte, encoded []*reedsolomon.Encoding, decoder reedsolomon.RSDecoder) {
 	// Decode the message
 	decoded, err := decoder.Decode(encoded)
 	require.NoError(t, err)
@@ -79,7 +79,7 @@ func TestBWCodes_Corrupted(t *testing.T) {
 
 	// Decode the message
 	_, err = rsCodes.Decode(encoded)
-	require.Equal(t, infectious.TooManyErrors, err)
+	require.Equal(t, TooManyErrors, err)
 }
 
 // TestBWCodes_Erasure tests that encoding and decoding a message where some
